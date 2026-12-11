@@ -1,0 +1,26 @@
+{
+  "name": "라스트 비컨",
+  "short_name": "비컨",
+  "start_url": "/last-beacon/",
+  "scope": "/last-beacon/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#0b0e16",
+  "theme_color": "#0b0e16",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/last-beacon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/last-beacon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+/* 라스트 비컨 — 화면 공용 스타일 (단일 소스)
+   시안(docs/concept/index.html)과 실제 게임(src/, import)이 이 파일 하나를 같이 쓴다.
+   단위: cqw = 화면 가로의 1%, % = 화면(또는 부모) 기준. 여기를 고치면 시안과 게임이 같이 바뀐다. */
+.screen{--gold:#f2c46d;--r6:#ff9f43;--r5:#f2c46d;--r4:#b48cff;position:relative;width:100%;aspect-ratio:1248/1972;border-radius:19px;overflow:hidden;background:#151821;font-size:4cqw;color:#fff;line-height:1.65;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+.screen *{text-shadow:0 .2cqw .6cqw #000a;box-sizing:border-box}
+.screen .abs{position:absolute}
+.screen .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen .chip{background:#000a;border:.3cqw solid #fff3;border-radius:2cqw;padding:.6cqw 2cqw;font-weight:700;white-space:nowrap;font-size:3.6cqw}
+.screen .topbar{position:absolute;left:0;right:0;top:0;display:flex;gap:1.6cqw;align-items:center;padding:2.6cqw 3cqw;background:linear-gradient(#000c,#0000)}
+.screen .grow{flex:1}
+.screen .gauge{height:2.4cqw;border-radius:2cqw;background:#0009;border:.3cqw solid #fff4;overflow:hidden}
+.screen .gauge i{display:block;height:100%}
+.screen .face{border-radius:50%;background-repeat:no-repeat;background-color:#222;border:.5cqw solid #fff8;box-shadow:0 .5cqw 1.5cqw #000a}
+.screen .panel{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#0f121bf0,#0a0c12);border-top:.4cqw solid #f2c46d55;padding:3cqw}
+.screen .skillbtn{position:relative;width:16.5cqw;height:16.5cqw;border-radius:50%;padding:.9cqw;flex:none}
+.screen .skillbtn .face{width:100%;height:100%;border:none}
+.screen .skillbtn .ready{position:absolute;inset:-1cqw;border-radius:50%;box-shadow:0 0 3cqw var(--ac);animation:lbpulse 1.2s infinite}
+@keyframes lbpulse{50%{opacity:.35}}
+/* 일러스트 숨쉬기(기획안 'L2D풍 흔들림'): 로비 리더·오퍼레이터 상세. 비교 스크린샷에선 애니메이션이 꺼진다 */
+.screen .sway{animation:lbsway 5.5s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes lbsway{50%{transform:translateY(-.5cqw) rotate(-.35deg) scale(1.008)}}
+.screen .skillbtn em{position:absolute;bottom:-2.6cqw;left:50%;transform:translateX(-50%);font-style:normal;font-size:2.6cqw;line-height:1.65;white-space:nowrap;background:#000c;padding:0 1.2cqw;border-radius:1.5cqw}
+.screen .btn{border-radius:2.6cqw;padding:2.4cqw 1cqw;text-align:center;font-weight:800;border:.4cqw solid #fff5;box-shadow:0 .7cqw 0 #0006}
+.screen .btn small{display:block;font-weight:600;font-size:2.8cqw;opacity:.85}
+.screen .gold{background:linear-gradient(#f5cf7a,#d9a640);color:#2a1d05;text-shadow:none}
+.screen .gold *{text-shadow:none}
+.screen .dark{background:#232838}
+.screen .dim{color:#98a1b0}
+.screen .tagchip{display:inline-block;font-size:2.8cqw;padding:.3cqw 1.6cqw;border-radius:1.5cqw;background:#ffffff18;border:.3cqw solid #ffffff30;margin:0 1cqw 1cqw 0}
+.screen .tagchip.on{background:#f2c46d30;border-color:#f2c46d;color:#ffe2a6}
+.screen .card3{flex:1;border-radius:3cqw;padding:2.6cqw 1.6cqw;text-align:center;background:#141826;border:.5cqw solid #7fb3ff;font-size:3.1cqw;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:1cqw}
+.screen .card3 .ic{font-size:8cqw;line-height:1}
+.screen .card3.ex{border-color:var(--gold);background:linear-gradient(#3a2c10,#141826)}
+.screen .card3 .t{font-weight:800;font-size:3.5cqw}
+/* 진화 카드(금빛, 위에 ✨ 진화 띠) · 합류 카드(하늘색, 대기 인원 얼굴) — 시안 '레벨업 3택 · 진화'와 게임 showCards */
+.screen .card3.evo{position:relative;border-color:#ffe08a;background:linear-gradient(#7a5414,#2e2008 55%,#141826);box-shadow:0 0 4cqw #f2c46daa,inset 0 0 3cqw #ffe08a44}
+.screen .card3.evo .t{color:#fff3c8;font-size:3.7cqw}
+.screen .card3 .evotag{position:absolute;top:-2.8cqw;left:50%;transform:translateX(-50%);background:linear-gradient(#ffe9a8,#e0aa3c);color:#2a1d05;font-weight:900;font-size:2.7cqw;line-height:1.5;padding:0 2cqw;border-radius:1.8cqw;white-space:nowrap;text-shadow:none;box-shadow:0 0 2.4cqw #f2c46d}
+.screen .card3 .mat{color:#ffe08a;font-size:2.6cqw}
+.screen .card3.join{border-color:#7fd0ff;background:linear-gradient(#123552,#141826)}
+.screen .card3 .jt{color:#9fdcff}
+/* 📋 이번 런 빌드: 진화 줄(두 칸 너비, 금빛) */
+.screen .evorow{grid-column:1/3;display:flex;align-items:center;gap:2cqw;min-width:0;background:linear-gradient(90deg,#6a4a12f2,#2a1f0cf0 60%,#141826e8);border:.5cqw solid #ffe08a;border-radius:2.6cqw;padding:1.2cqw 2cqw;box-shadow:0 0 2.6cqw #f2c46d77}
+.screen .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw}
+.screen .rcard{position:relative;aspect-ratio:3/4;border-radius:2cqw;background-repeat:no-repeat;border:.5cqw solid #ffffff40;overflow:hidden}
+.screen .rcard::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#000d)}
+.screen .rcard span{position:absolute;left:1.2cqw;bottom:.6cqw;z-index:1;font-size:2.7cqw;font-weight:700}
+.screen .rcard i{position:absolute;right:1cqw;top:.4cqw;z-index:1;font-style:normal;font-size:2.5cqw}
+.screen .rcard.sel{border-color:var(--gold);box-shadow:0 0 0 .5cqw #f2c46d66}
+.screen .rcard.sel::before{content:"✓";position:absolute;left:1cqw;top:.2cqw;z-index:2;color:var(--gold);font-weight:900;font-size:3.4cqw}
+.screen .ring{position:relative;width:62cqw;height:62cqw;margin:0 auto;border-radius:50%;border:.4cqw dashed #ffffff40}
+.screen .ring .pad{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:2.6cqw}
+.screen .ring .pad .face{width:15cqw;height:15cqw;margin:0 auto .6cqw}
+.screen .ring .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:9cqw}
+.screen .dimmer{position:absolute;inset:0;background:#05070cc0}
+.screen .dmg{position:absolute;font-weight:900;font-size:4.2cqw;color:#ffe066;-webkit-text-stroke:.25cqw #000;transform:translate(-50%,-50%)}
+.screen .dmg.crit{color:#ff5a5a;font-size:5.6cqw}
+.screen .gem{position:absolute;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#7fe7ff;box-shadow:0 0 2cqw #7fe7ff}
+.screen .speed{position:absolute;inset:0;background:repeating-linear-gradient(100deg,#ffffff00 0 3cqw,#ffffff22 3cqw 3.4cqw,#ffffff00 3.4cqw 7cqw)}
+.screen .band{position:absolute;left:-10%;right:-10%;overflow:hidden;transform:skewY(-12deg);border-top:.8cqw solid var(--ac);border-bottom:.8cqw solid var(--ac);box-shadow:0 0 6cqw var(--ac)}
+.screen .band .bimg{position:absolute;inset:-20%;background-repeat:no-repeat;transform:skewY(12deg)}
+/* 개인 스킬 미니 컷인(직접 탭해서 쓴 스킬만) — 시안 '스킬 컷인 (수동 발동)'과 게임 BattleUI.skillCut. 화면 위쪽 띠(높이 15%), 진화 스킬은 금빛(.evo) */
+.screen .skcut{position:absolute;left:0;right:0;top:17%;height:15%;pointer-events:none}
+.screen .skcut .sband{position:absolute;inset:0 -10%;overflow:hidden;transform:skewY(-7deg);border-top:.6cqw solid var(--ac);border-bottom:.6cqw solid var(--ac);background:linear-gradient(90deg,#0b0e16f2,#0b0e16d0 38%,color-mix(in srgb,var(--ac) 55%,#0b0e16));box-shadow:0 0 4cqw var(--ac)}
+.screen .skcut .simg{position:absolute;right:0;top:-35%;bottom:-35%;width:58%;background-repeat:no-repeat;transform:skewY(7deg);-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%);mask-image:linear-gradient(90deg,#0000,#000 38%)}
+.screen .skcut .sspeed{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#fff0 0 5cqw,#ffffff1a 5cqw 5.4cqw,#fff0 5.4cqw 11cqw)}
+.screen .skcut .stxt{position:absolute;left:5cqw;top:calc(50% + 2.6cqw);transform:translateY(-50%);line-height:1.25;white-space:nowrap}
+.screen .skcut .slbl{font-size:2.8cqw;font-weight:800;letter-spacing:.5cqw;color:color-mix(in srgb,var(--ac) 45%,#fff)}
+.screen .skcut .snm{font-size:6.4cqw;font-weight:900;letter-spacing:-.2cqw;-webkit-text-stroke:.25cqw #000;text-shadow:0 0 3cqw var(--ac)}
+.screen .skcut.evo .sband{background:linear-gradient(90deg,#2a1d05f2,#5a3d0cdd 40%,#c08a2a);box-shadow:0 0 5cqw #f2c46d,inset 0 0 3cqw #ffe08a66}
+.screen .skcut.evo .snm{color:#fff3c8}
+.screen .bigtxt{position:absolute;font-weight:900;letter-spacing:-.3cqw;-webkit-text-stroke:.3cqw #000;line-height:1.65}
+.screen .blink{animation:lbpulse 1.4s infinite}
+.screen .node{position:absolute;width:7cqw;height:7cqw;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:2.6cqw;font-weight:800;border:.5cqw solid #fff6;background:#1b2030}
+.screen .node.lit{background:radial-gradient(#ffe7a855,#d99a2b33);border-color:#ffe7a8}
+.screen .node.cur{width:10cqw;height:10cqw;box-shadow:0 0 0 1.4cqw #f2c46d55,0 0 5cqw #f2c46d;animation:lbpulse 1.2s infinite}
+.screen .rangec{position:absolute;border-radius:50%;border:.5cqw dashed #7fe7ffaa;background:#7fe7ff14;transform:translate(-50%,-50%)}
+.screen .arrowin{position:absolute;white-space:nowrap;font-weight:800;font-size:3cqw;color:#ff9a9a;background:#2a0d10cc;border:.3cqw solid #ff6b6b;border-radius:1.6cqw;padding:.4cqw 1.6cqw;transform:translate(-50%,-50%)}
+.screen .round{position:relative;display:flex;align-items:center;justify-content:center;border:.4cqw solid #fff4;box-shadow:0 .5cqw 1.5cqw #000a}
+.screen .round em{position:absolute;right:-1.2cqw;top:-1.2cqw;font-style:normal;font-size:2.4cqw;font-weight:800;line-height:1.4;background:#3a2c10;border:.3cqw solid #f2c46d;border-radius:2cqw;padding:0 1cqw}
+/* 조이스틱 (행군) */
+.screen .joy{position:absolute;border-radius:50%;border:.6cqw solid #ffffff55;background:#ffffff12;transform:translate(-50%,-50%)}
+.screen .joy .knob{position:absolute;border-radius:50%;background:#ffffffaa;transform:translate(-50%,-50%)}
+/* 행군 🚶 자동 이동 칩(1-3 클리어 후, 왼쪽 위 = 처치 칩 맞은편 · 엄지 영역 밖). ON이면 점등 방어 토글과 같은 초록 */
+.screen .walkchip{font-size:3cqw}
+.screen .walkchip.on{background:#1f6b45;border-color:#5fd38d;color:#e4ffef}
+/* 행군 구역 미니맵(오른쪽 위, 처치 칩 아래): 정사각 구역(벽 = 테두리 + 안쪽 호박빛 선) + 위쪽 가운데 출구(닫힘 붉은 룬 / 열림 금빛) + 분대 점 */
+.screen .minimap{width:13cqw;height:13cqw;background:#07090fb8;border:.5cqw solid #4b5262;outline:.25cqw solid #f2a93b88;outline-offset:-.75cqw;border-radius:.8cqw;box-shadow:0 .5cqw 1.5cqw #000a}
+.screen .minimap .gt{position:absolute;left:42%;width:16%;top:-.6cqw;height:.7cqw;background:#ff5a5a;box-shadow:0 0 1cqw #ff5a5a}
+.screen .minimap .gt.open{background:#ffd36b;box-shadow:0 0 1.6cqw #ffd36b}
+.screen .minimap .ob{position:absolute;aspect-ratio:1;border-radius:50%;background:#5a6170;box-shadow:inset 0 0 0 .25cqw #8a93a6;transform:translate(-50%,-50%)}
+.screen .minimap .cr{position:absolute;width:1.9cqw;height:1.9cqw;border-radius:.35cqw;background:#f2a93b;border:.3cqw solid #ffe08a;box-shadow:0 0 1cqw #f2a93b;transform:translate(-50%,-50%)}
+.screen .minimap .me{position:absolute;width:2.4cqw;height:2.4cqw;border-radius:50%;background:#ffd36b;border:.3cqw solid #fff;box-shadow:0 0 1.2cqw #ffb84d;transform:translate(-50%,-50%)}
+/* 점등 방어 하단(시안 battle·F_boss·F_endless와 게임 src/ui/battle.ts): 첫 줄 = 소속 시너지 칩 + 자동 스킬·배속 토글, 끝 줄 = 일시정지 · 빌드 · 궁극기 */
+.screen .ctlrow{display:flex;align-items:center;gap:1.4cqw;margin-bottom:1.6cqw;font-size:2.8cqw}
+.screen .ctlrow .syn{flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.screen .ctlrow .tagchip{margin:0 1cqw 0 0}
+.screen .ctlrow .chip{font-size:2.8cqw;padding:.3cqw 1.8cqw}
+.screen .ctlrow .chip.on{background:#1f6b45;border-color:#5fd38d;color:#e4ffef}
+.screen .botrow{display:flex;gap:2cqw;margin-top:4cqw}
+.screen .botrow .btn{padding:2cqw 1cqw;white-space:nowrap}
+/* 3장 「서리 항만」 패드 얼굴 상태: 빙결 낙인(❄ 남은 초 · 하늘색 맥동 테) / 빙결(얼음 덮개 · 🧊 남은 초) / 서리 망령 냉기(하늘색 테) */
+@keyframes lbbrand{50%{box-shadow:0 0 1cqw #9fe8ff,0 0 5cqw #5fd8ff}}
+.screen .face.brand{border-color:#9fe8ff!important;box-shadow:0 0 3cqw #5fd8ff;animation:lbbrand .7s infinite}
+.screen .face.frozen{border-color:#dffaff!important;box-shadow:0 0 3cqw #9fe8ff;filter:saturate(.35) brightness(1.15)}
+.screen .face.frozen::before{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,#e8fbffcc,#7fd8ff66 45%,#e8fbff99 55%,#7fd8ff55);mix-blend-mode:screen}
+.screen .face.chill{border-color:#9fe8ff!important;box-shadow:0 0 2cqw #5fd8ff}
+.screen .face[data-t]::after{content:attr(data-t);position:absolute;left:50%;top:100%;transform:translate(-50%,-30%);white-space:nowrap;font-size:2.8cqw;font-weight:800;color:#dffaff;background:#0d1a26e8;border:.3cqw solid #9fe8ff;border-radius:2cqw;padding:0 1.4cqw;line-height:1.5}
+/* 전투 SD 캐릭터(설정 「전투 캐릭터: SD」): 상자 17cqw, left/top = 발끝(상자 아래 가운데). 발밑 = 그림자 + 오퍼레이터 색 타원(누구인지), 숨쉬기 흔들림(발끝 고정), .fl = 좌우 반전.
+   게임 행군(world.ts drawSd, Canvas)·방어 패드(battle.ts padFaces, DOM)·시안이 같은 값(src/render/sd.ts SD) */
+@keyframes lbsdbob{50%{transform:translateY(-.36cqw) scaleY(1.018)}}
+.screen .sdop{width:17cqw;height:17cqw;transform:translate(-50%,-100%)}
+.screen .sdop::before{content:'';position:absolute;left:50%;bottom:0;width:9.2cqw;height:3cqw;transform:translate(-50%,50%);border-radius:50%;background:color-mix(in srgb,var(--ac) 28%,#000a);border:.4cqw solid var(--ac);box-shadow:0 .3cqw 1cqw #000a}
+.screen .sdop>i{position:absolute;inset:0;background:50% 100%/contain no-repeat;transform-origin:50% 100%;animation:lbsdbob 1.75s ease-in-out infinite}
+.screen .sdop.fl>i{scale:-1 1}
+.screen .sdop.brand::before{border-color:#9fe8ff;box-shadow:0 0 3cqw #5fd8ff;animation:lbbrand .7s infinite}
+.screen .sdop.frozen::before{border-color:#dffaff;background:#9fe8ff66;box-shadow:0 0 3cqw #9fe8ff}
+.screen .sdop.frozen>i{filter:saturate(.35) brightness(1.15);animation-play-state:paused}
+.screen .sdop.chill::before{border-color:#9fe8ff;box-shadow:0 0 2cqw #5fd8ff}
+.screen .sdop[data-t]::after{content:attr(data-t);position:absolute;left:50%;top:100%;transform:translate(-50%,40%);white-space:nowrap;font-size:2.8cqw;font-weight:800;color:#dffaff;background:#0d1a26e8;border:.3cqw solid #9fe8ff;border-radius:2cqw;padding:0 1.4cqw;line-height:1.5}
+/* 점등 방어: 스킬을 쏜 대원의 패드가 짧게 튀는 연출(0.15초 — 대원별 피격 연출 대신, battle.ts skillBounce. v0.23.1) */
+@keyframes lbbounce{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.22)}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes lbbouncesd{0%{transform:translate(-50%,-100%) scale(1)}40%{transform:translate(-50%,-100%) scale(1.16)}100%{transform:translate(-50%,-100%) scale(1)}}
+.screen .face.padslot.bounce{animation:lbbounce .15s ease-out}
+.screen .sdop.bounce{animation:lbbouncesd .15s ease-out}
+/* 북쪽 패드(패드 0, 화면 위쪽): SD가 상단 보스 HP 바에 머리가 가리지 않게 살짝 작게(v0.23.1) */
+.screen .sdop.padN{width:14.45cqw;height:14.45cqw}
