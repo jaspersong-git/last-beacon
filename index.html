@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:,">
+<script>
+  // 41차: 화면 방향 스위치 html[data-orient="land"|"port"] — 첫 그림 전에 정한다(next/src/orient.ts orientOf와 같은 규칙)
+  (function () { var d = document.documentElement, f = function () { d.dataset.orient = innerWidth >= innerHeight ? 'land' : 'port'; }; f(); addEventListener('resize', f); addEventListener('orientationchange', f); })();
+</script>
+<title>라스트 비컨</title>
+<link rel="preload" href="/last-beacon/fonts/lb-ui.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/last-beacon/fonts/lb-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/last-beacon/fonts/lb-num.woff2" as="font" type="font/woff2" crossorigin>
+<!-- 42차: 가로(앱 기본)는 가로 키 비주얼, 세로 대체 경로는 세로 그림 — <picture>와 같은 조건 -->
+<link rel="preload" href="/last-beacon/art/title_kv_land.webp" as="image" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" href="/last-beacon/art/title_kv2.webp" as="image" media="(max-aspect-ratio: 1/1)">
+<style>@font-face{font-family:LB UI;src:url(/last-beacon/fonts/lb-ui.woff2)format("woff2");font-weight:45 930;font-display:swap}@font-face{font-family:LB Display;src:url(/last-beacon/fonts/lb-display.woff2)format("woff2");font-weight:400 900;font-display:swap}@font-face{font-family:LB Num;src:url(/last-beacon/fonts/lb-num.woff2)format("woff2");font-weight:400 900;font-display:swap}:root{--f-display:"LB Display", "LB UI", "Noto Sans KR", system-ui, sans-serif;--f-num:"LB Num", "LB Display", "LB UI", Impact, "Arial Narrow", sans-serif}html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:#07090f;height:100%;margin:0;overflow:hidden}#app{justify-content:center;align-items:center;display:flex;position:fixed;inset:0}:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}@property --u{syntax:"<length>";inherits:true;initial-value:0}#hud.battle{--u:1cqw}html[data-orient=land][data-view=combat] #hud.battle{--u:.8cqh}#stage{aspect-ratio:1248/1972;background:#0b0e16;max-width:100%;height:100%;position:relative;overflow:hidden;container-type:inline-size}html[data-orient=land] #stage{aspect-ratio:auto;width:100%;max-width:none;height:100%;container-type:size}#stage canvas{width:100%;height:100%;display:block;position:absolute;inset:0}#hud{pointer-events:none;color:#e8ebf1;font-family:LB UI,Pretendard,Noto Sans KR,system-ui,sans-serif;position:absolute;inset:0}</style>
+  <script type="module" crossorigin src="/last-beacon/assets/index-DFUcwgKb.js"></script>
+  <link rel="stylesheet" crossorigin href="/last-beacon/assets/index-Dm3U2XBz.css">
+</head>
+<body>
+<div id="app"><div id="stage"><div id="hud"></div></div></div>
+</body>
+</html>

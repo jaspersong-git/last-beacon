@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>라스트 비컨 새 버전 — 4단계 시안 (초안)</title>
+<link rel="stylesheet" href="concept-next.css">
+</head>
+<body>
+<main>
+
+<header>
+  <h1>라스트 비컨 <small>새 버전 시안 · 이미지컷</small></h1>
+  <p class="lead">3인 파티가 크고 적은 적을 쓰러뜨리며 전진하는 한 손 세로 액션. 이 페이지는 <b>전투 HUD 배치 · 적 체력 표기 · 컷인 · 결과 화면</b>의 안을 모아 둔 것입니다. 골라 주시면 그대로 게임 화면에 옮깁니다.</p>
+  <nav class="toc"><a href="#cut0">이미지컷</a><a href="#foes">적 모델</a><a href="#tone">스테이지 톤</a><a href="#dir">방향</a><a href="#now">현재 화면</a><a href="#hud">HUD E안(가로)</a><a href="#foe">적 체력 표기</a><a href="#cut">컷인</a><a href="#res">결과</a><a href="#todo">정할 것</a></nav>
+</header>
+
+<section id="cut0">
+  <h2>0. 이미지컷 — 목표 화면 ↔ 실제 게임 (실제 캡처 2026-12-16 · 9차)</h2>
+  <p>왼쪽 <b>목표</b>는 「완성되면 이런 느낌」을 보려고 AI로 그린 지향점이고(게임 화면이 아님, 글자 없음), 오른쪽 <b>실제</b>는 지금 빌드를 커버 화면 크기로 찍은 스크린샷입니다. 캐릭터 3D 모델은 아직 임시입니다(사용자 제작 중). 적 5종은 원화대로 새로 만들었습니다(아래 0-2).</p>
+  <p class="note">확정(2026-12-21, 42차): <b>앱 전체 가로가 표준</b> — 아래 타이틀·이름·로비 등 메타 화면 캡처는 세로 시절 것이고, 지금 게임은 메타도 가로(<code>next/src/ui/meta-land.css</code>)로 보여 줍니다. 세로 배치는 좁은 창·옛 APK용 대체 경로.</p>
+  <p class="note">확정(2026-12-21): 전투·결과 = <b>가로 E안</b>(3절 맨 위, 아래 「전투」·「결과」 칸은 세로 시절 캡처). 확정(2026-12-15): 새 버전 = 메인 게임(루트 주소) · HUD <s>C안</s> · 메타 1차 = 타이틀·로비·작전 지도·결과 · 슬로모션은 보스·중간 보스 처치에만.</p>
+  <div class="row cut0">
+    <div class="pair solo"><h3>타이틀</h3><div class="two"><figure><div class="ph"><img src="shots/real-title.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>목표 그림은 따로 뽑지 않았습니다. 로비와 같은 노을·등대 세계, 등대를 바라보는 세 대원의 뒷모습(새로 생성한 키 비주얼).</p></div>
+    <div class="pair solo"><h3>이름 입력</h3><div class="two"><figure><div class="ph"><img src="shots/real-name.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>첫 실행 때 한 번. 로비 배경 위 금빛 제목과 이름 칸.</p></div>
+    <div class="pair"><h3>로비</h3><div class="two"><figure><div class="ph"><img src="target/lobby.webp" alt=""><span class="tag t">목표</span></div></figure><figure><div class="ph"><img src="shots/real-lobby.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>세 대원 전신 + 하단 큰 「출격」. 대원을 누르면 리더 지정, 길게 누르면 프로필.</p></div>
+    <div class="pair"><h3>작전 지도(스테이지 선택)</h3><div class="two"><figure><div class="ph"><img src="target/stage.webp" alt=""><span class="tag t">목표</span></div></figure><figure><div class="ph"><img src="shots/real-stages.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>경로 노드 + 하단 정보 카드(구역·목표 시간·나오는 적·보상).</p></div>
+    <div class="pair"><h3>전투</h3><div class="two"><figure><div class="ph"><img src="target/battle.webp" alt=""><span class="tag t">목표</span></div></figure><figure><div class="ph"><img src="shots/real-battle.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>HUD = C안(오른손 엄지 아치). 왼쪽 위 일시정지, 위 가운데 구역·웨이브.</p></div>
+    <div class="pair"><h3>보스전</h3><div class="two"><figure><div class="ph"><img src="target/boss.webp" alt=""><span class="tag t">목표</span></div></figure><figure><div class="ph"><img src="shots/real-boss.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>상단 보스 바(체력 + 강인도, 소환 구간 눈금).</p></div>
+    <div class="pair solo"><h3>보스·중간 보스 등장 컷인</h3><div class="two"><figure><div class="ph"><img src="shots/real-cutin.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>레터박스 + WARNING 1.6초. 일반 구역 전환에는 나오지 않습니다.</p></div>
+    <div class="pair solo"><h3>일시정지</h3><div class="two"><figure><div class="ph"><img src="shots/real-pause.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>계속 / 다시 하기 / 나가기. 전투 중 뒤로 가기 버튼도 이 시트를 엽니다.</p></div>
+    <div class="pair"><h3>결과(승리)</h3><div class="two"><figure><div class="ph"><img src="target/result.webp" alt=""><span class="tag t">목표</span></div></figure><figure><div class="ph"><img src="shots/real-result.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>별 3개(돌파 · 아무도 안 쓰러짐 · 목표 시간 안) + 보상.</p></div>
+    <div class="pair solo"><h3>결과(패배)</h3><div class="two"><figure><div class="ph"><img src="shots/real-result-lose.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>버틴 시간과 팁 한 줄.</p></div>
+    <div class="pair solo"><h3>월드(장 선택)</h3><div class="two"><figure><div class="ph"><img src="shots/real-world.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>장 카드: 장 그림 띠 + 진행 막대 + 장 보상. 잠긴 장은 조건 한 줄.</p></div>
+    <div class="pair solo"><h3>편성</h3><div class="two"><figure><div class="ph"><img src="shots/real-team.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>위에 출격 3명(가운데 리더), 파티 전투력·클래스·상태 연계 요약, 아래 대원 목록.</p></div>
+    <div class="pair solo"><h3>대원</h3><div class="two"><figure><div class="ph"><img src="shots/real-crew.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>희귀도 색 테(★4 파랑 · ★5 보라 · ★6 금) 카드 목록, 클래스 필터·정렬.</p></div>
+    <div class="pair solo"><h3>모집</h3><div class="two"><figure><div class="ph"><img src="shots/real-recruit.webp" alt=""><span class="tag r">실제</span></div></figure></div><p>등불 신호 모집: 신호탄 상승 → 터짐 → 카드 공개. 1회·10회.</p></div>
+  </div>
+</section>
+
+<section id="foes">
+  <h2>0-2. 적 3D 모델 — 원화 ↔ 게임 모델 (2026-12-15)</h2>
+  <p>왼쪽 = 확정 원화, 오른쪽 = 게임에 들어간 저폴리 모델의 상태별 자세(대기·걷기·예고·공격·회복·경직·다운·사망). 갤러리 주소 <code>?gallery</code>.</p>
+  <div class="row cut0">
+    <div class="pair"><h3>잿빛 골렘</h3><div class="two"><figure><div class="ph" style="aspect-ratio:2/3"><img src="foes/brute_a.webp" alt=""><span class="tag t">원화</span></div></figure><figure><div class="ph"><img src="shots/foe-brute.webp" alt=""><span class="tag r">모델</span></div></figure></div></div>
+    <div class="pair"><h3>돌진 갑각체</h3><div class="two"><figure><div class="ph" style="aspect-ratio:2/3"><img src="foes/charger_b.webp" alt=""><span class="tag t">원화</span></div></figure><figure><div class="ph"><img src="shots/foe-charger.webp" alt=""><span class="tag r">모델</span></div></figure></div></div>
+    <div class="pair"><h3>결정 사수</h3><div class="two"><figure><div class="ph" style="aspect-ratio:2/3"><img src="foes/spitter_c.webp" alt=""><span class="tag t">원화</span></div></figure><figure><div class="ph"><img src="shots/foe-spitter.webp" alt=""><span class="tag r">모델</span></div></figure></div></div>
+    <div class="pair"><h3>결정 거인 · 보스</h3><div class="two"><figure><div class="ph" style="aspect-ratio:2/3"><img src="foes/colossus_b.webp" alt=""><span class="tag t">원화</span></div></figure><figure><div class="ph"><img src="shots/foe-colossus.webp" alt=""><span class="tag r">모델</span></div></figure></div></div>
+    <div class="pair"><h3>잿빛 수문장 · 중간 보스</h3><div class="two"><figure><div class="ph" style="aspect-ratio:2/3"><img src="foes/warden_a.webp" alt=""><span class="tag t">원화</span></div></figure><figure><div class="ph"><img src="shots/foe-warden.webp" alt=""><span class="tag r">모델</span></div></figure></div></div>
+  </div>
+</section>
+
+<section id="tone">
+  <h2>0-3. 1장 4스테이지 색·톤 (2026-12-16) + 2장 서리 항만</h2>
+  <p>사용자 피드백 「스테이지마다 색·톤이 너무 똑같다」 → 시간대가 <b>노을 → 불탄 황혼 → 비 오는 한밤 → 결정 빛</b>으로 흐르게 나눴습니다. 바닥 판석 색(화면의 약 70%) · 하늘·안개 · 등불 색 · 날씨 입자 · 키 라이트를 스테이지마다 다르게 둡니다(<code>sim/data.ts</code> <code>StageLook</code> → <code>render/tone.ts</code> <code>toneOf</code>). 캐릭터가 조명·블룸에 묻히지 않게 조명·노출·블룸·판석 밝기는 tone.ts가 범위를 잘라 둡니다(설계 <code>docs/NEXT_WORLD.md</code> 3절).</p>
+  <p class="note">왼쪽 = 첫 웨이브, 오른쪽 = 난전(1-4는 보스전). 봇 플레이 스크린샷, 커버 화면 416×657@3x.</p>
+  <div class="row cut0">
+    <div class="pair"><h3>1-1 재의 입구 · 늦은 오후 노을</h3><div class="two"><figure><div class="ph"><img src="shots/tone-1-1-a.webp" alt=""><span class="tag r">첫 웨이브</span></div></figure><figure><div class="ph"><img src="shots/tone-1-1-b.webp" alt=""><span class="tag r">난전</span></div></figure></div><p>햇빛 사암 바닥, 주황 하늘, 낮은 서쪽 해. 그늘은 라벤더 하늘빛이라 캐릭터 윤곽이 산다. 재가 천천히 내림, 등롱은 낮이라 약하게.</p></div>
+    <div class="pair"><h3>1-2 수문장의 문 · 불탄 황혼</h3><div class="two"><figure><div class="ph"><img src="shots/tone-1-2-a.webp" alt=""><span class="tag r">첫 웨이브</span></div></figure><figure><div class="ph"><img src="shots/tone-1-2-b.webp" alt=""><span class="tag r">난전</span></div></figure></div><p>그을린 적갈 바닥, 검붉은 하늘·짙은 안개(가까이 끊김), 정면 불빛. 불씨·연기가 위로. 등불은 주황(붉은 공격 예고와 겹치지 않게).</p></div>
+    <div class="pair"><h3>1-3 종탑 거리 · 한밤 달빛 + 가랑비</h3><div class="two"><figure><div class="ph"><img src="shots/tone-1-3-a.webp" alt=""><span class="tag r">첫 웨이브</span></div></figure><figure><div class="ph"><img src="shots/tone-1-3-b.webp" alt=""><span class="tag r">난전</span></div></figure></div><p>젖은 청석, 남색 하늘, 높은 달. 가는 빗줄기, 불씨 없음. 창과 가로등만 따뜻하게.</p></div>
+    <div class="pair"><h3>1-4 결정 심장 · 결정 빛</h3><div class="two"><figure><div class="ph"><img src="shots/tone-1-4-a.webp" alt=""><span class="tag r">첫 웨이브</span></div></figure><figure><div class="ph"><img src="shots/tone-1-4-b.webp" alt=""><span class="tag r">보스전</span></div></figure></div><p>보라 판석, 등불 대신 결정빛, 결정 가루가 위로. 블룸은 네 스테이지 중 가장 세게(0.6).</p></div>
+    <div class="pair"><h3>2-1 얼어붙은 부두 · 흐린 아침 (2장)</h3><div class="two"><figure><div class="ph"><img src="shots/tone-2-1-a.webp" alt=""><span class="tag r">눈 덮인 부두 · 쇄빙선</span></div></figure><figure><div class="ph"><img src="shots/tone-2-1-b.webp" alt=""><span class="tag r">잔교 · 양쪽 물가</span></div></figure></div><p>게임 첫 밝은 판: 흐린 회청 하늘, 검은 바다, 흰 눈. 가운데는 어두운 젖은 갑판(캐릭터·흰 숫자가 묻히지 않게), 눈은 벽 밑 가장자리에만. 물가 쪽은 벽 대신 갑판 끝 — 밝은 마구리 들보 + 얼음 윤기 + 바깥을 가리키는 옅은 하늘빛 갈매기표 + 말뚝·밧줄 + 물 평면. 위쪽 벽 너머 얼음에 갇힌 쇄빙선 뱃머리, 멀리 배·돛대·크레인.</p></div>
+    <div class="pair"><h3>2-2 가라앉은 수로 · 지하 청록 (2장)</h3><div class="two"><figure><div class="ph"><img src="shots/tone-2-2-a.webp" alt=""><span class="tag r">수로 통로</span></div></figure><figure><div class="ph"><img src="shots/tone-2-2-b.webp" alt=""><span class="tag r">저수조 · 물살</span></div></figure></div><p>청록 젖은 마름돌, 벽 밑 도랑·이끼빛, 벽 위 철창 창에서 떨어지는 낮빛 줄기, 물방울. 저수조는 가운데를 가로지르는 얕은 물길(늘 보임) + 왼쪽 배수구·오른쪽 쇠창살, 위쪽 벽 왼편에 거대한 수문 바퀴(물살 때 돌고 수문이 들린다). 물살 예고 = 파란 테두리·화살표 깜박임, 흐름 = 화살표가 흘러감(빨강 = 적 공격 예고와 구분).</p></div>
+    <div class="pair"><h3>2-3 난파선 묘지 · 독 안개 저녁 (2장)</h3><div class="two"><figure><div class="ph"><img src="shots/tone-2-3-a.webp" alt=""><span class="tag r">모래톱 · 등대</span></div></figure><figure><div class="ph"><img src="shots/tone-2-3-b.webp" alt=""><span class="tag r">선체 속 · 포자</span></div></figure></div><p>연녹 독 안개와 낮게 깔린 저녁 해. 바닥은 채도를 낮춘 회모래라 연두 포자낭과 포자 폭발이 묻히지 않습니다. 구역마다 바닥이 다릅니다: 모래톱(물결 자국·해초·그물, 쓰러진 돛대·닻·난파선) / 선체 속(가로 늑골 띠 갑판, 양옆 철 늑골 줄·녹슨 철판·매달린 사슬) / 등대 아래 광장(모래가 찬 큰 포석, 계선주·서 있는 돛대·먼 등대 탑). 벽 바깥 포자 군락이 작게 빛납니다.</p></div>
+    <div class="pair"><h3>2-4 서리 해왕의 굴 · 오로라 얼음 동굴 (2장)</h3><div class="two"><figure><div class="ph"><img src="shots/tone-2-4-a.webp" alt=""><span class="tag r">얼음 구멍: 열림(왼) · 예고(오)</span></div></figure><figure><div class="ph"><img src="shots/tone-2-4-b.webp" alt=""><span class="tag r">해왕의 못 · 보스전</span></div></figure></div><p>푸른 얼음 판 위 오로라 커튼, 벽 줄 얼음 기둥·고드름 가시·얼어붙은 폭포. 얼음 구멍 예고 = 파란 고리 깜박임 + 차오름 + 얼음 금이 번짐(적 공격 예고 빨강과 구분), 열림 = 들쭉날쭉한 검푸른 물 + 깨진 흰 얼음 테. 해왕의 못은 맑고 검은 얼음 못(서리 고리·잠긴 그림자). 아가리 랜드마크는 보스 뒤로 물리고 작고 어둡게 — 밝은 보스 실루엣이 앞에 섭니다.</p></div>
+    <div class="pair"><h3>전·후 비교 (1-1 · 1-4)</h3><div class="two"><figure><div class="ph"><img src="shots/tone-old-1-1.webp" alt=""><span class="tag t">이전 1-1</span></div></figure><figure><div class="ph"><img src="shots/tone-old-1-4.webp" alt=""><span class="tag t">이전 1-4</span></div></figure></div><p>이전에는 네 스테이지가 같은 등불 주황·결정 보라·반구광·노출을 썼고, 1-1과 1-2는 바닥 테마까지 같았다.</p></div>
+  </div>
+</section>
+
+<section id="dir">
+  <h2>1. 방향 요약</h2>
+  <ul>
+    <li><b>3인 파티</b> — 레아(저격) · 카이(방패검) · 미르(번개)가 같이 걷는다. 리더 한 명만 직접 조작, 나머지 둘은 대형을 유지하며 자동 전투.</li>
+    <li><b>크고 적은 적</b> — 한 화면에 3~12마리. 마릿수로 압도하는 대신 한 마리 한 마리가 크고, 예고(바닥 표시) → 피하기 → 강인도를 깎아 다운 → 마무리 일격.</li>
+    <li><b>손맛 우선</b> — 무기마다 다른 히트스톱·넉백·궤적·소리, 마무리 슬로모션, 화면 흔들림. 화면의 정보는 이 손맛을 가리지 않을 만큼만.</li>
+    <li><b>한 손(엄지) 조작</b> — 갤럭시 Z 폴드8 커버 화면 1248×1972 세로. 이동은 화면 아무 데나 누른 자리의 조이스틱, 스킬은 초상 버튼 탭.</li>
+  </ul>
+  <p class="note">현재 진행: 시험 플레이(구역 3개 + 보스) 완성, 폰 120fps 확인. 아래 화면은 지금 게임을 봇이 플레이한 실제 스크린샷입니다.</p>
+</section>
+
+<section id="now">
+  <h2>2. 지금 플레이 화면 (실제 스크린샷)</h2>
+  <div class="row">
+    <figure><div class="ph"><img src="shots/battle.webp" alt="일반 전투"></div><figcaption><b>일반 전투</b><br>구역 2/3, 3웨이브 중 둘째. 붉은 원 = 적 공격 예고, 노란 고리 = 다운된 적.</figcaption></figure>
+    <figure><div class="ph"><img src="shots/exit.webp" alt="출구 열림"></div><figcaption><b>출구 열림</b><br>구역의 적을 모두 처치하면 「출구가 열렸다」 배너 + 위쪽 문이 열린다.</figcaption></figure>
+    <figure><div class="ph"><img src="shots/boss.webp" alt="보스"></div><figcaption><b>보스 · 결정 거인</b><br>상단 보스 바(주황 = 체력, 아래 노랑 = 강인도). 카이 스킬 「강철 성벽」 충격파 + 처치 결정 파편.</figcaption></figure>
+    <figure><div class="ph"><img src="shots/result.webp" alt="결과"></div><figcaption><b>결과</b><br>지금은 단순한 상자 + 「다시 하기」 한 개. 3절에서 개선안.</figcaption></figure>
+  </div>
+  <p class="note">지금 HUD의 문제 후보: ① 오른쪽 세로 초상 3개(약 16cqw, 화면 높이 절반)가 오른쪽 전장을 가린다 ② 엄지가 오른쪽 가장자리를 위아래로 훑어야 한다 ③ 현재 리더·스킬 상태는 초상 링으로만 표시.</p>
+</section>
+
+<section id="hud">
+  <h2>3. 전투 HUD 배치 — E안(확정) · 이전 안 A · B · C</h2>
+  <h3>E · 가로 전투 「비스듬한 후방」 <span class="estat ok">확정 2026-12-21 · 41차</span></h3>
+  <p>전투와 결과만 폰 <b>가로</b>(커버 1972×1248), 메타 화면은 세로 그대로 <i>(41차 당시 — 42차부터 앱 전체 가로)</i>. 근거·카메라 비교는 <a href="layout/">layout/</a>, 결정 기록은 <code>docs/NEXT_LAYOUT41.md</code>. 아래는 실제 빌드를 657×416@3x로 찍은 스크린샷(완전 자동)입니다.</p>
+  <div class="row land">
+    <figure><div class="ph land"><img src="shots/land-battle.webp" alt="가로 일반 전투"></div><figcaption><b>일반 전투(1-1)</b> — 위 한 줄: 왼쪽 ⏸ + 구역 알약(아래 얇은 웨이브 눈금), 오른쪽 ×1 배속 + 자동. 알약 밑에 연타/처치 수. 오른쪽 아래 초상 묶음(리더가 가장 크고 엄지 가까이, 동료 둘은 호를 따라 위로), 초상 밑 HP 막대. 왼쪽 아래는 비워 둔 조이스틱 영역. HUD 면적 7.5%.</figcaption></figure>
+    <figure><div class="ph land"><img src="shots/land-boss.webp" alt="가로 보스전"></div><figcaption><b>보스전(1-2)</b> — 보스 바는 위 한 줄 가운데(최대 96u, 배속·자동과 겹치지 않게 폭 제한), 얇은 체력 + 강인도 2줄, 이름·% 바 위. 보스 머리는 보스 바 아래로 카메라가 맞춘다(안전 영역 <code>ui/safearea.ts</code>). HUD 10.8%.</figcaption></figure>
+    <figure><div class="ph land"><img src="shots/land-raid5.webp" alt="가로 레이드 5인"></div><figcaption><b>레이드 5인</b> — 초상 5개(리더 + 동료 4)가 두 겹 호. 보스 바에 남은 시간·다운 %·격노 표식. HUD 10.2%. 전투 기여 표는 전투 중 없음 → 결과 화면 피해 순위로.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>무게 줄이기</b> — 금테 두꺼운 원형 버튼 대신 강철 고리(⏸·배속), 자동 버튼은 남색 판 + 청동 글씨 + 가는 금 밑줄. 초상 장식 호(arcdeco)·이름표는 가로에서 숨김.</li>
+    <li><b>컷인·알림</b> — 스킬 띠·적 컷인·연계·일망타진(사선 띠)·보스 등장 WARNING·구역/출구 배너·승리 막·가장자리 화살표·피해 숫자는 모두 <code>--u</code>(가로 = .8cqh) 단위라 그대로 비례. 위쪽에 붙는 띠는 위 한 줄 아래(완전 자동 알림 칸 <code>--notice-y</code>)로 내려 보스 바와 겹치지 않게.</li>
+    <li><b>fps</b> — 기본 끔(설정), 켜면 구역 알약 아래.</li>
+  </ul>
+  <h3>이전 안 A · B · C <span class="estat old">이전 · 세로 대체 경로</span></h3>
+  <p class="note">C안(오른손 엄지 아치)은 2026-12-15~12-21 동안의 확정안이었고, 지금은 <b>세로 전투(옛 APK·브라우저·좁은 창 대체 경로)</b>에서만 쓰입니다.</p>
+  <p>공통: 위 가운데 구역 알약 + 웨이브 점, 보스 때 상단 보스 바, 이동은 <b>화면 아무 데나 누른 자리</b>가 조이스틱 중심(빨간 점선 = 엄지가 편하게 닿는 구역). 아래 배경은 HUD를 뺀 실제 장면입니다.</p>
+  <div class="row hud3">
+
+    <figure class="opt">
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="zone-pill">구역 2/3 · 무너진 회랑</div>
+        <div class="reach reachA"></div>
+        <div class="a-party">
+          <div class="tok lead rdy" style="--c:#ff5f6a"><span>레아</span><i></i></div>
+          <div class="tok" style="--c:#ffb347;--p:.55"><span>카이</span><i></i></div>
+          <div class="tok" style="--c:#34d6e8;--p:.9"><span>미르</span><i></i></div>
+        </div>
+        <div class="joy-hint" style="left:30%;top:68%"></div>
+      </div>
+      <figcaption>
+        <h3>A · 현재 — 오른쪽 세로 초상 3개</h3>
+        <p class="pro">장점: 이미 구현됨. 오른손 엄지가 가장자리에서 세로로 움직이면 눌림.</p>
+        <p class="con">단점: 아래 칸(미르)은 닿지만 맨 위(리더)는 엄지를 쭉 펴야 한다. 오른쪽 화면 높이 절반을 가려서 오른쪽에서 오는 적·예고가 안 보임. 조이스틱을 오른쪽에서 쥐면 버튼과 겹침.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="opt">
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="zone-pill">구역 2/3 · 무너진 회랑</div>
+        <div class="reach reachB"></div>
+        <div class="b-row">
+          <div class="tok lead rdy" style="--c:#ff5f6a"><span>레아</span><i></i></div>
+          <div class="tok" style="--c:#ffb347;--p:.55"><span>카이</span><i></i></div>
+          <div class="tok" style="--c:#34d6e8;--p:.9"><span>미르</span><i></i></div>
+        </div>
+        <div class="stick-zone"><span>이동 영역<br>(눌린 자리가 중심)</span></div>
+      </div>
+      <figcaption>
+        <h3>B · 화면 아래 가로 3버튼 + 왼쪽 아래 조이스틱</h3>
+        <p class="pro">장점: 두 엄지 양손 파지에 가장 자연스럽다(왼 = 이동, 오른 = 스킬). 버튼이 화면 맨 아래 한 줄이라 전장 시야가 넓다. 초상이 가로로 나란히 → 파티 HP를 한눈에.</p>
+        <p class="con">단점: 한 손으로만 쥐면 왼쪽 아래 이동과 오른쪽 스킬을 번갈아 눌러야 함(엄지 이동 큼). 하단은 적 예고·아군이 자주 있는 곳이라 버튼이 가릴 수 있음.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="opt">
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="zone-pill">구역 2/3 · 무너진 회랑</div>
+        <div class="reach reachC"></div>
+        <div class="c-arc">
+          <div class="tok big lead rdy s2 c1" style="--c:#ff5f6a;--q:1"><span>레아</span><i></i></div>
+          <div class="tok s2 c2" style="--c:#ffb347;--p:.55;--q:1"><span>카이</span><i></i></div>
+          <div class="tok c3" style="--c:#34d6e8;--p:.9;--q:.4"><span>미르</span><i></i></div>
+        </div>
+        <div class="joy-hint" style="left:30%;top:70%"></div>
+      </div>
+      <figcaption>
+        <h3>C · 오른손 엄지 아치형 <span class="estat old">이전(12-15 확정 → 12-21 E안으로)</span></h3>
+        <p class="note">(18차 — 대원당 스킬 2개) 바깥 굵은 대원색 링 = 주력기 게이지(가득 = SKILL), 안쪽 얇은 흰 고리 = 보조기 쿨(다 차면 밝은 흰 고리 + 작은 마름모). 탭 한 번 = 가득이면 주력기, 아니면 보조기 — 위 그림의 카이는 지금 탭하면 보조기, 레아는 주력기.</p>
+        <p class="pro">장점: 엄지 관절을 중심으로 호를 그려 <b>제자리에서 접기만 하면</b> 닿는다. 리더 버튼이 가장 크고 가장 가까움(가장 자주 누름). 위쪽 전장이 비어 시야 최고.</p>
+        <p class="con">단점: 오른쪽 아래 구석을 차지해 그쪽 장면이 가려짐. 이동 조이스틱은 왼쪽/중앙에서만 쓰게 됨(오른쪽 구석에서 시작하면 버튼을 누름). 구현이 A·B보다 복잡(터치 영역이 원호).</p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="cmp">
+    <table>
+      <tr><th></th><th>A 오른쪽 세로</th><th>B 아래 가로</th><th>C 엄지 아치</th></tr>
+      <tr><td>한 손 파지</td><td>○ 가장자리 세로 이동</td><td>△ 좌우 오가야 함</td><td>◎ 제자리에서 접기</td></tr>
+      <tr><td>양손 파지</td><td>○</td><td>◎</td><td>○</td></tr>
+      <tr><td>전장 가림</td><td>× 오른쪽 절반 높이</td><td>△ 맨 아래 띠</td><td>△ 오른쪽 아래 구석</td></tr>
+      <tr><td>파티 HP 가독성</td><td>○</td><td>◎</td><td>△ 작은 둘</td></tr>
+      <tr><td>구현 비용</td><td>없음(현재)</td><td>작음 (CSS 배치)</td><td>중간 (원호 배치 + 터치)</td></tr>
+    </table>
+    <p class="note">제 추천: <b>C</b>(한 손 전제이므로) — 다만 가림이 걱정되면 B. 둘 다 폰에서 직접 눌러 보고 정하는 게 가장 정확해서, 고르시면 <code>?hud=b</code> / <code>?hud=c</code> 시험 스위치로 먼저 올릴 수 있습니다.</p>
+  </div>
+</section>
+
+<section id="foe">
+  <h2>4. 적 체력바 · 보스 바 표기</h2>
+  <div class="row foe">
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="zone-pill">구역 2/3 · 무너진 회랑</div>
+        <!-- 일반 -->
+        <div class="fbar" style="left:18%;top:30%"><div class="fn">잿빛 골렘</div><div class="hp"><b style="width:72%"></b></div><div class="tg"><b style="width:55%"></b></div></div>
+        <!-- 위험(예고 중) -->
+        <div class="fbar warn" style="left:55%;top:48%"><div class="fn">돌진 갑각체 <em>!</em></div><div class="hp"><b style="width:100%"></b></div><div class="tg"><b style="width:100%"></b></div></div>
+        <!-- 다운 -->
+        <div class="fbar down" style="left:12%;top:62%"><div class="fn">결정 사수 <em>다운 1.8s</em></div><div class="hp"><b style="width:18%"></b><u></u></div><div class="tg"><b style="width:0"></b></div><div class="fin">마무리!</div></div>
+      </div>
+      <figcaption><b>일반 적</b> — 머리 위 바 2줄: 위 붉은 줄 = 체력, 아래 노란 얇은 줄 = 강인도. 이름은 큰 적만(잡몹 이름은 생략 가능).<br>
+        <b>예고 중</b>은 바가 붉게 깜빡이고 !, <b>다운</b>은 강인도가 비고 「마무리!」 표시(체력 18% 아래 = 처치 가능 구간 눈금).</figcaption>
+    </figure>
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-boss.webp" alt="">
+        <div class="zone-pill">구역 3/3 · 결정 심장</div>
+        <div class="bossbar2">
+          <div class="bn"><span>결정 거인</span><em>격파 시 클리어</em></div>
+          <div class="bt"><b class="bf" style="width:78%"></b><b class="bp" style="width:34%"></b><i style="left:60%"></i><i style="left:30%"></i></div>
+          <div class="bnote"><span>체력 78%</span><span class="ph1">▌60% · 30%에서 골렘 소환</span></div>
+        </div>
+      </div>
+      <figcaption><b>보스 바</b> — 현재 방식을 유지하고 두 가지만 추가: ① 소환이 일어나는 60%·30% 눈금(다음 패턴 예고) ② 강인도가 다 깎이면 바가 노랗게 점멸하며 「다운」 글자. 보스 이름 옆에 한 줄 목표 문구.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cut">
+  <h2>5. 구역 전환 · 보스 등장 컷인</h2>
+  <p>화면을 멈추지 않는 <b>짧은 텍스트 연출</b>입니다(최대 1.2초, 조작은 계속 가능. 보스 등장만 1.6초 동안 보스를 비추고 이동만 유지).</p>
+  <div class="row">
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="cut-zone">
+          <div class="cz-1">구역 클리어</div>
+          <div class="cz-2">▲ 출구가 열렸다</div>
+        </div>
+        
+      </div>
+      <figcaption><b>① 출구 열림</b> — 현재 배너 유지(금색, 중앙).</figcaption>
+    </figure>
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="">
+        <div class="cut-zone2">
+          <div class="line"></div>
+          <div class="sub">ZONE 2</div>
+          <div class="ttl">무너진 회랑</div>
+          <div class="line"></div>
+        </div>
+      </div>
+      <figcaption><b>② 구역 진입</b> — 문턱을 넘는 순간 가로선이 양옆에서 닫히며 구역 번호·이름이 나타났다가 0.9초 뒤 위로 흩어짐.</figcaption>
+    </figure>
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-boss.webp" alt="">
+        <div class="cut-boss"><span class="bar t"></span><span class="bar b"></span>
+          <div class="warnb">WARNING</div>
+          <div class="bt1">결정 거인</div>
+          <div class="bt2">잠들어 있던 심장이 깨어난다</div>
+        </div>
+      </div>
+      <figcaption><b>③ 보스 등장</b> — 위아래 검은 띠(레터박스) + 붉은 WARNING, 이름과 한 줄 문구. 1.6초 후 보스 바가 올라오며 시작.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="res">
+  <h2>6. 결과 화면 시안</h2>
+  <h3>가로 결과(E안, 41차 실제 화면) <span class="estat ok">확정</span></h3>
+  <div class="row land">
+    <figure><div class="ph land"><img src="shots/land-result.webp" alt="가로 결과 승리"></div><figcaption><b>승리</b> — 왼쪽 48% 캐릭터 일러스트(오른쪽으로 흐려짐), 오른쪽 54% 단: 스테이지 띠·「돌파!」 + 별 3개(같은 줄), 통계 4칸, <b>파티 피해 순위</b>(전투 중 기여 표 대신 — MVP 맨 위), 보상 칸, 버튼.</figcaption></figure>
+    <figure><div class="ph land"><img src="shots/land-result-lose.webp" alt="가로 결과 패배"></div><figcaption><b>패배</b> — 같은 2단. 일러스트는 흑백, 오른쪽에 버틴 시간·처치 수당·전투력 안내·팁, 「다시 도전」 기본.</figcaption></figure>
+    <figure><div class="ph land"><img src="shots/land-raid-result.webp" alt="가로 레이드 결과"></div><figcaption><b>레이드 결과</b> — 왼쪽 보스 일러스트, 오른쪽 보상·임무·통계·5인 피해(단 안에서 스크롤), 아래 버튼 고정.</figcaption></figure>
+  </div>
+  <h3>초기 세로 안(참고)</h3>
+  <div class="row res">
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-boss.webp" alt="" class="dim">
+        <div class="resbox">
+          <div class="rtt">돌파!</div>
+          <div class="grade"><i class="on">★</i><i class="on">★</i><i>★</i></div>
+          <div class="gnote">★ 시간 3분 이내 · ★ 파티 전원 생존 · ☆ 마무리 20회</div>
+          <div class="rgrid">
+            <div><em>걸린 시간</em><b>2:41</b></div>
+            <div><em>처치</em><b>28</b></div>
+            <div><em>마무리</em><b>19</b></div>
+            <div><em>막기</em><b>34</b></div>
+          </div>
+          <div class="mvp"><div class="mt" style="--c:#ff5f6a"></div><div><em>MVP</em><b>레아</b><small>마무리 일격 11회 · 최대 피해 1,420</small></div></div>
+          <div class="rbtns"><span class="rb2">다시 하기</span><span class="rb2 ghost">나가기</span></div>
+        </div>
+      </div>
+      <figcaption><b>승리</b> — 별 3개(조건은 한 줄로 보임), 통계 4칸, 파티 중 MVP 한 명. 보상·성장은 아직 없으므로 슬라이스에서는 통계 + 별 + 버튼 2개만.</figcaption>
+    </figure>
+    <figure>
+      <div class="ph">
+        <img src="shots/clean-battle.webp" alt="" class="dim lose">
+        <div class="resbox lose">
+          <div class="rtt">전멸</div>
+          <div class="gnote">구역 2/3 · 무너진 회랑에서 쓰러졌다</div>
+          <div class="rgrid">
+            <div><em>버틴 시간</em><b>1:12</b></div>
+            <div><em>처치</em><b>11</b></div>
+            <div><em>마무리</em><b>6</b></div>
+            <div><em>막기</em><b>9</b></div>
+          </div>
+          <div class="tip">팁 · 붉은 원이 보이면 벗어나기. 카이를 리더로 하면 막기로 피해 ×0.35.</div>
+          <div class="rbtns"><span class="rb2">이 구역부터 다시</span><span class="rb2 ghost">처음부터</span></div>
+        </div>
+      </div>
+      <figcaption><b>패배</b> — 어느 구역에서 졌는지 + 팁 한 줄. 「이 구역부터 다시」를 기본 버튼으로(반복 플레이 마찰 감소).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>7. 사용자가 정할 것</h2>
+  <ul class="check">
+    <li><input type="checkbox" id="q1"><label for="q1"><b>HUD 안</b> — A 현재 유지 / B 아래 가로 / C 엄지 아치. (모르겠으면 B·C를 <code>?hud=</code> 스위치로 폰에서 먼저 시험해 보기)</label></li>
+    <li><input type="checkbox" id="q2"><label for="q2"><b>스킬 버튼 길게 누르기 = 리더 교대</b>를 유지할지. 유지하면 한 버튼에 두 기능(실수 가능), 빼면 리더 교대용 별도 버튼 또는 「리더 버튼을 다시 탭」 같은 다른 방식이 필요.</label></li>
+    <li><input type="checkbox" id="q3"><label for="q3"><b>궁극기 추가 여부</b> — 파티 게이지가 차면 한 번 쓰는 큰 기술(세 명 합동 컷인). 넣으면 화면 가운데 큰 버튼 1개 추가(안 C라면 아치 위쪽 끝). 넣지 않으면 스킬 3개로 슬라이스를 끝낸다.</label></li>
+    <li><input type="checkbox" id="q4"><label for="q4"><b>일반 적 이름 표시</b> — 큰 적만 이름 / 모두 숨김(바만).</label></li>
+    <li><input type="checkbox" id="q5"><label for="q5"><b>보스 등장 컷인 방식</b> — ③ 레터박스 + WARNING(1.6초) / 현재처럼 배너만(0.6초).</label></li>
+    <li><input type="checkbox" id="q6"><label for="q6"><b>패배 시 재시작</b> — 「이 구역부터 다시」를 기본으로 할지, 항상 처음부터.</label></li>
+    <li><input type="checkbox" id="q7"><label for="q7"><b>결과 별 조건</b> — 시간 · 전원 생존 · 마무리 횟수 중 3개로 둘지 다른 조건으로 할지.</label></li>
+    <li><input type="checkbox" id="q8"><label for="q8"><b>메타(로비·성장)</b> — 슬라이스 뒤에 클래식 성장 화면을 3인 기준으로 가져올지(지금은 결정 보류).</label></li>
+  </ul>
+  <p class="note">체크는 이 페이지에서만 임시 표시됩니다. 정해진 내용은 채팅으로 알려 주세요.</p>
+</section>
+
+<footer>라스트 비컨 새 버전 시안 · 4단계 초안 · 스크린샷 = <code>scripts/smoke-next.mjs</code> 봇 플레이 / HUD 목업 = HTML·CSS 합성(실제 게임 화면 아님)</footer>
+</main>
+</body>
+</html>
